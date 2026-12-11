@@ -22,13 +22,13 @@ Bbeeyi Layisi helps UMU students and staff discover useful products from traceab
 | Near-Black (ink) | `#0C1014` | Primary text, wordmark body |
 | Lime (accent / CTA) | `#BEFB02` | Primary CTA highlight only — use sparingly to preserve emphasis |
 
-**Planned wordmark:** Stacked two-line bold geometric sans-serif — `Bbeeyi` above `Layisi`. In `Layisi`, the first `i` dot is lime `#BEFB02` and the final `i` dot is near-black `#0C1014`. The requested custom SVG is planned at `src/components/BrandWordmark.tsx`. The Linear decision register calls for preserving supplied source artwork; that artwork is not in this checkout and should be compared before implementation.
+**Wordmark:** Stacked two-line bold geometric sans-serif — `Bbeeyi` above `Layisi`. In `Layisi`, the first `i` dot is lime `#BEFB02` and the final `i` dot is near-black `#0C1014`. The custom SVG is at `src/components/BrandWordmark.tsx`. The Linear decision register calls for preserving supplied source artwork; that artwork is not in this checkout and should be compared before implementation.
 
 **Design direction:** Distinctive-frontend system (see `docs/decision-log.md`): extreme weight contrast (900 display / 400 body), cohesive token system, orchestrated but lightweight load motion. Material Design 3 patterns (filter chips, search bar, cards, filled buttons) are used only where convenient — they do not override the brand system. Mobile-first, high contrast, minimum 44px touch targets, fast on budget Android devices and variable campus connections.
 
-## 3. Tech Stack (Planned)
+## 3. Tech Stack
 
-- **Next.js** (App Router) + **TypeScript** + **Tailwind CSS**, scaffolded with `--src-dir`
+- **Next.js** (App Router) + **TypeScript** + **Tailwind CSS**, using `src/`
 - **Single source of truth:** `src/data/products.ts` — a strictly typed local catalog (catalogue size is a hypothesis, not a launch requirement; planned initial data includes 4 `SAMPLE / UNVERIFIED PLACEHOLDER` items that are hidden from public views)
 - **Outbound tracking:** `src/app/go/[slug]/route.ts` — logs the click (`slug`, `sellerName`, timestamp) to server stdout/logs, then issues a `302` redirect to the seller's `outboundUrl` (redirects home if the listing is paused or missing)
 
@@ -53,7 +53,7 @@ npm run build
 npm run lint
 ```
 
-> **Status:** Governance docs are in place; the Next.js application scaffold is the next step pending review approval. The commands above will work once scaffolding lands.
+> **Status:** The application scaffold is in place. All four sample listings are paused, so the public catalogue starts empty. Verified listings and commercial arrangements are still required before launch.
 
 ## 5. Data & Compliance Rules
 
