@@ -9,7 +9,7 @@ These rules apply to every future session. Do not violate them without recording
 - Primary Accent / CTA Highlight (Lime): `#BEFB02`
 - Define these once as design tokens in `src/app/globals.css` / Tailwind config. Never scatter raw hex values across components.
 - Use lime sparingly for CTA emphasis and the specified wordmark dot. Ensure foreground/background pairs meet accessible contrast; never use lime body text on warm white.
-- Wordmark: stacked `Bbeeyi` over `Layisi`; first `i` dot in `Layisi` is `#BEFB02`, final `i` dot is `#0C1014`. The requested custom SVG is planned at `src/components/BrandWordmark.tsx`; compare the supplied source artwork referenced in Linear before implementation.
+- Wordmark: stacked `Bbeeyi` over `Layisi`; first `i` dot in `Layisi` is `#BEFB02`, final `i` dot is `#0C1014`. The supplied artwork also has a lime dot on the final `i` of `Bbeeyi`. Preserve the original artwork in `public/brand/` and use it via `src/components/BrandWordmark.tsx`; do not reconstruct or alter it without a brand decision.
 
 ## Compliance & Trust (Mandatory)
 

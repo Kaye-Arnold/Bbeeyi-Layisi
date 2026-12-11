@@ -22,7 +22,7 @@ Bbeeyi Layisi helps UMU students and staff discover useful products from traceab
 | Near-Black (ink) | `#0C1014` | Primary text, wordmark body |
 | Lime (accent / CTA) | `#BEFB02` | Primary CTA highlight only — use sparingly to preserve emphasis |
 
-**Wordmark:** Stacked two-line bold geometric sans-serif — `Bbeeyi` above `Layisi`. In `Layisi`, the first `i` dot is lime `#BEFB02` and the final `i` dot is near-black `#0C1014`. The custom SVG is at `src/components/BrandWordmark.tsx`. The Linear decision register calls for preserving supplied source artwork; that artwork is not in this checkout and should be compared before implementation.
+**Wordmark:** Stacked two-line bold geometric sans-serif — `Bbeeyi` above `Layisi`. In `Layisi`, the first `i` dot is lime `#BEFB02` and the final `i` dot is near-black `#0C1014`. The supplied artwork also has a lime dot on the final `i` of `Bbeeyi`. The site uses the original transparent PNG through `src/components/BrandWordmark.tsx`; the supplied 4× version is retained alongside it in `public/brand/`.
 
 **Design direction:** Distinctive-frontend system (see `docs/decision-log.md`): extreme weight contrast (900 display / 400 body), cohesive token system, orchestrated but lightweight load motion. Material Design 3 patterns (filter chips, search bar, cards, filled buttons) are used only where convenient — they do not override the brand system. Mobile-first, high contrast, minimum 44px touch targets, fast on budget Android devices and variable campus connections.
 
@@ -106,7 +106,7 @@ src/
     go/[slug]/route.ts        # Click log + 302 outbound redirect
     globals.css               # Design tokens (#F7F8F3 / #0C1014 / #BEFB02)
   components/
-    BrandWordmark.tsx         # Stacked SVG wordmark (lime + near-black i-dots)
+    BrandWordmark.tsx         # Supplied stacked wordmark artwork
     Header.tsx                # Wordmark + referral disclosure strip
     ProductCard.tsx           # Image, UGX price, seller badge, checked date, CTA
     TrustFooter.tsx           # Referral model, timestamps, privacy notice
