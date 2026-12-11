@@ -1,0 +1,48 @@
+# Decision Log
+
+Append-only record of architecture and product decisions. Never edit past entries — supersede them with a new entry.
+
+---
+
+## Entry #001 — Start with a static TypeScript catalog on Next.js + Tailwind CSS before introducing a database
+
+**Date:** 2026-12-11
+**Status:** Proposed for governance review; static catalog explicitly requested for this phase
+**Owner:** Project founder
+
+### Context
+
+Bbeeyi Layisi is a mobile-first commerce discovery and referral storefront for the UMU Nkozi campus community. Capital and complexity budgets are near-zero: the goal is the smallest maintainable implementation that can manually validate commercial demand (catalogue size remains a hypothesis) before committing to backend infrastructure.
+
+### Decision
+
+Start with a **static, strictly typed TypeScript catalog** (`src/data/products.ts`) as the single source of truth, rendered by a **Next.js (App Router) + TypeScript + Tailwind CSS** application scaffolded with `--src-dir`. Outbound clicks are logged via a lightweight Next.js Route Handler (`src/app/go/[slug]/route.ts`) that writes `slug`, `sellerName`, and a timestamp to server stdout/logs and issues a `302` redirect to the seller's `outboundUrl`.
+
+No database, ORM, auth, cart, checkout, or payment system is introduced at this stage. Listings with `availability === 'paused'` (including the 4 initial `SAMPLE / UNVERIFIED PLACEHOLDER` items) are hidden from all public storefront views.
+
+### Alternatives Considered
+
+| Alternative | Why rejected (for now) |
+|---|---|
+| Supabase / Postgres + Prisma | Adds cost, ops, auth, and schema migration overhead before demand is proven |
+| Medusa / headless commerce | Heavy backend + checkout scope far beyond manual validation needs |
+| Stripe / cart / checkout | Bbeeyi Layisi is a referral discovery layer, not a merchant — checkout would misrepresent the model |
+| Web scraping / auto price sync | Trust and accuracy risk; manual verification with `lastCheckedAt` is the compliance baseline |
+
+### Consequences
+
+- **Positive:** Near-zero cost, instant deploy, trivially reviewable listings (git history = audit trail), fastest path to G1–G4 validation gates.
+- **Negative:** No dynamic inventory, no seller self-service, manual `lastCheckedAt` upkeep. Accepted as the cost of validation.
+- **Revisit trigger:** After commercial validation, record a new entry before introducing any database or backend service.
+
+### Related
+
+- `README.md` — project purpose, setup, validation gates
+- `.clinerules` — no-database / no-scraping guardrails for future sessions
+- UX/UI direction: distinctive-frontend system (bold geometric type, cohesive tokens, scarce lime CTA) with Material Design 3 component patterns used only where convenient
+
+### Linear context and outstanding decisions
+
+The [Linear decision register](https://linear.app/arnoldsprojects/document/bbeeyi-layisi-project-decision-register-55723b5d3277) treats stack and catalogue size as provisional. The present user request selects a static TypeScript catalog for this phase; [ARN-72](https://linear.app/arnoldsprojects/issue/ARN-72/build-supabase-catalogue-price-freshness-controls-and-referral-routing) proposes Supabase and 24-hour price suppression, which are not approved by this entry. The freshness rule needs separate review.
+
+[ARN-71](https://linear.app/arnoldsprojects/issue/ARN-71/verify-jumia-uganda-affiliatekol-enrolment-tracking-and-pre-payout) records unresolved Uganda affiliate eligibility and terms. Use mock links for testing; do not claim a live commission relationship until verified. The Linear register calls for preserving supplied logo artwork; compare it with the requested custom SVG before implementation. Some Linear material carries a December 12 date, later than this entry; verify its date rather than assuming its chronology.
