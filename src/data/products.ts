@@ -18,14 +18,14 @@ export const products: Product[] = [
     description: 'Wireless earbuds for listening on the go. Check the source for the exact offer and final details.', priceUgx: 35000,
     sellerName: 'Oraimo KE Flagship store-COD', outboundUrl: 'https://www.jumia.ug/spacebuds-lite-sound360-anti-lost-true-wireless-earbuds-black-oraimo-mpg7317411.html',
     lastCheckedAt: '2026-12-12T06:46:57Z', availability: 'in-stock', specs: [{label:'Colour',value:'Black'}, {label:'Bluetooth',value:'5.4'}],
-    image:'/products/earbuds.webp', imageRightsBasis:'AI-generated illustration; not a product photo', partnerTrackingUrl: '[]',
+    image:'https://images.pexels.com/photos/33298188/pexels-photo-33298188/free-photo-of-minimalist-black-wireless-earbuds-display.jpeg?auto=compress&w=1260&h=750&dpr=1', imageRightsBasis:'Pexels License: stock photo, not the listed product', imageCredit: { photographer: 'Puru Raj', photoUrl: 'https://www.pexels.com/photo/minimalist-black-wireless-earbuds-display-33298188/' }, partnerTrackingUrl: '[]',
   },
   {
     slug: 'eageat-adjustable-laptop-stand', title: 'EAGEAT 10 Speed Adjustable Laptop Stand + Phone Stand', category: 'Computing',
     description: 'An adjustable stand for laptop and phone use. Check the seller page for the exact offer and final details.', priceUgx: 9799,
     sellerName: 'DangBa-cod', outboundUrl: 'https://www.jumia.ug/eageat-10-speed-adjustable-laptop-standphone-stand-143516609.html',
     lastCheckedAt: '2026-12-12T06:46:57Z', availability: 'in-stock', specs: [{label:'Adjustment',value:'10 settings'}],
-    image:'/products/laptop-stand.webp', imageRightsBasis:'AI-generated illustration; not a product photo', partnerTrackingUrl: '[]',
+    image:'https://images.pexels.com/photos/34502055/pexels-photo-34502055/free-photo-of-modern-laptop-on-stand-with-mouse.jpeg?auto=compress&w=1260&h=750&dpr=1', imageRightsBasis:'Pexels License: stock photo, not the listed product', imageCredit: { photographer: 'Karina Finger', photoUrl: 'https://www.pexels.com/photo/modern-laptop-on-stand-with-mouse-34502055/' }, partnerTrackingUrl: '[]',
   },
 
   { ...sample, slug: 'sample-power-bank', title: 'Sample power bank', category: 'Power & Mobile', description: 'Illustrative placeholder only.', priceUgx: 45000, specs: [{ label: 'Capacity', value: 'Not verified' }] },
