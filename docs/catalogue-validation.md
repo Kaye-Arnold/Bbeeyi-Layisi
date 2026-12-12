@@ -46,3 +46,14 @@ Record the following in an operator-controlled verification record before making
 ## Pilot measurement
 
 Use permission-based outreach and product-specific links. Record visitors, product views and outbound clicks separately from partner-attributed orders, approved and paid commissions, reversals and costs. A 14-day review should consider exposure as well as conversion; a product with few views has insufficient evidence to reject. Do not claim that the existing server logs provide durable visitor or conversion analytics.
+
+## Initial manual checks — 2026-12-12
+
+User attested permission to use product data and approved product-matched placeholder illustrations; no specific rights document or programme agreement was supplied. The illustrations for these records are AI-generated and explicitly labelled, not Jumia images. No affiliate route is active. Both records store the literal inactive `[]` tracking placeholder and use their ordinary source URL for navigation. No delivery claim is made. The site shows neither recorded prices nor stock as current.
+
+| Offer checked | Source and seller at check | Observation (UTC, 2026-12-12) |
+|---|---|---|
+| Oraimo SpaceBuds Lite Sound360, black, SKU OR212EA3BFTIJNAFAMZ | [Jumia](https://www.jumia.ug/spacebuds-lite-sound360-anti-lost-true-wireless-earbuds-black-oraimo-mpg7317411.html), Oraimo KE Flagship store-COD | Around 06:46: UGX 35,000 flash sale, 28 in stock; Bluetooth 5.4. Flash price may expire quickly. |
+| EAGEAT 10 Speed Adjustable Laptop Stand + Phone Stand, SKU GE779EA35IJDQNAFAMZ | [Jumia](https://www.jumia.ug/eageat-10-speed-adjustable-laptop-standphone-stand-143516609.html), DangBa-cod | Around 06:46: UGX 9,799, in stock; 10 adjustment levels. |
+
+These observations are historical, not a guarantee of current price, stock, seller, delivery or link availability. Recheck before relying on them. Other queue items remain paused. The above supersedes the earlier implementation-gap note as to separate inactive tracking placeholders and price suppression; no live partner route is authorised.
