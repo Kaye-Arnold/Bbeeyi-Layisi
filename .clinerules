@@ -25,7 +25,8 @@ These rules apply to every future session. Do not violate them without recording
 ## No-Database / Manual Verification Guardrails
 
 - Do NOT install or introduce Medusa, Prisma, Supabase, Stripe, a shopping cart, checkout, auth, or any database in this phase. A change requires explicit user approval and a new decision-log entry.
-- The user requested Jumia research and attested permission; manually verify individual source pages. Do not introduce automated scraping or price sync without a further decision. `lastCheckedAt` records the observation, not current stock or price.
+- The user requested Jumia research and attested permission; manually verify individual source pages. Do not automate seller scraping or price sync. `lastCheckedAt` records the observation, not current stock or price.
+- Founder attests permission for the operator-only Pexels image candidate workflow; use only within that permission and applicable terms. Never auto-publish results or bypass provider blocks or limits.
 - `src/data/products.ts` is the single source of truth for listings. Keep it strictly typed via `src/types/product.ts`.
 
 ## UX / Performance
