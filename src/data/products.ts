@@ -34,11 +34,34 @@ export const products: Product[] = [
   { ...sample, slug: 'sample-earphones', title: 'Sample earphones', category: 'Audio', description: 'Illustrative placeholder only.', priceUgx: 25000, specs: [{ label: 'Connection', value: 'Not verified' }] },
 ];
 
+const FRESHNESS_WINDOW_MS = 24 * 60 * 60 * 1000;
+const CLOCK_SKEW_TOLERANCE_MS = 5 * 60 * 1000;
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
 // Centralise publication checks so catalog, details and redirects agree.
-export function isPublicProduct(product: Product): boolean {
+export function isPublicProduct(product: Product, now = Date.now()): boolean {
   if (product.availability === 'paused' || product.listingNote?.includes('SAMPLE / UNVERIFIED PLACEHOLDER')) return false;
-  if (!product.slug.trim() || !product.title.trim() || !product.sellerName.trim() || !product.imageRightsBasis.trim() || !product.image.trim() || !product.specs.length || product.specs.some(s => !s.label.trim() || !s.value.trim()) || !Number.isFinite(product.priceUgx) || product.priceUgx < 0 || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(product.lastCheckedAt) || !Number.isFinite(Date.parse(product.lastCheckedAt))) return false;
-  try { const url = new URL(product.outboundUrl); return url.protocol === 'https:' && url.hostname === 'www.jumia.ug' && !url.username && !url.password; } catch { return false; }
+
+  // This controls visibility only; it never re-checks the seller.
+  if (!ISO_TIMESTAMP.test(product.lastCheckedAt)) return false;
+  const ageMs = now - Date.parse(product.lastCheckedAt);
+  if (!(ageMs >= -CLOCK_SKEW_TOLERANCE_MS && ageMs <= FRESHNESS_WINDOW_MS)) return false;
+
+  if (
+    !product.slug.trim() || !product.title.trim() || !product.sellerName.trim() ||
+    !product.imageRightsBasis.trim() || !product.image.trim() || !product.specs.length ||
+    product.specs.some(spec => !spec.label.trim() || !spec.value.trim()) ||
+    !Number.isFinite(product.priceUgx) || product.priceUgx < 0
+  ) return false;
+
+  try {
+    const url = new URL(product.outboundUrl);
+    return url.protocol === 'https:' && url.hostname === 'www.jumia.ug' && !url.username && !url.password;
+  } catch {
+    return false;
+  }
 }
-export const publicProducts = () => products.filter(isPublicProduct);
-export const findPublicProduct = (slug: string) => publicProducts().find(product => product.slug === slug);
+
+export const publicProducts = (now = Date.now()) => products.filter(product => isPublicProduct(product, now));
+export const findPublicProduct = (slug: string, now = Date.now()) =>
+  products.find(product => product.slug === slug && isPublicProduct(product, now));

@@ -53,7 +53,9 @@ npm run build
 npm run lint
 ```
 
-> **Status:** The application scaffold is in place. All four sample listings are paused, so the public catalogue starts empty. Verified listings and commercial arrangements are still required before launch.
+Run the catalogue freshness tests with `node --test tests/catalogue-freshness.test.mjs` (Node 22.18+ for native TypeScript imports).
+
+> **Status:** All four sample listings remain paused. The public catalogue can be empty when no manual checks are fresh. Verified listings and commercial arrangements are still required before launch.
 
 ## 5. Data & Compliance Rules
 
@@ -66,6 +68,8 @@ Every listing in `src/data/products.ts` MUST include:
 - Accurate specs and `imageRightsBasis` (why we are allowed to show the image)
 
 **Visibility rule:** Any product with `availability === 'paused'` is hidden from all public storefront views automatically. Sample/placeholder listings ship as `paused` so they never appear publicly until replaced with verified listings.
+
+**Freshness rule:** A listing whose `lastCheckedAt` is more than 24 hours old at request time (or more than 5 minutes in the future) is also hidden from every public view, and `/go/[slug]` sends it to the home page. This is a visibility gate, not a refresh: nothing is re-checked automatically. To restore a listing, re-verify it at the seller's source and update `lastCheckedAt`.
 
 The catalogue size is a planning hypothesis, not a quota. Verify product data and image usage rights, purchase routes and permissions before publication; pause stale, inaccurate or unauthorised offers. Record the actual seller and who handles payment, delivery, returns and support.
 
@@ -80,7 +84,7 @@ The catalogue size is a planning hypothesis, not a quota. Verify product data an
 
 Marketplace affiliate links require verified eligibility, permitted promotion and asset use, attribution and payout terms; independent supplier referrals require a documented agreement. Jumia Uganda KOL eligibility and payout conditions are unverified ([ARN-71](https://linear.app/arnoldsprojects/issue/ARN-71/verify-jumia-uganda-affiliatekol-enrolment-tracking-and-pre-payout)). Do not claim affiliation, invent tracking parameters, or treat test clicks as orders or commissions. JForce assisted ordering is a separate model and is excluded from the initial offer.
 
-[ARN-72](https://linear.app/arnoldsprojects/issue/ARN-72/build-supabase-catalogue-price-freshness-controls-and-referral-routing) proposes Supabase and a 24-hour price suppression rule. The current user instruction explicitly excludes Supabase and calls for a static catalog; the proposed freshness rule remains for review and is not represented as implemented.
+[ARN-72](https://linear.app/arnoldsprojects/issue/ARN-72/static-catalogue-freshness-gate-and-outbound-click-filtering-supabase) was rescoped: Supabase is deferred until post-pilot validation, and a static 24-hour freshness gate is implemented (see section 5). Outbound click logs skip known bots, link previews and prefetch requests on a best-effort basis; they are indicative traffic data, not evidence of orders or commissions.
 
 UGX 300,000 net monthly income is a founder target, not a forecast. Measure earned and paid commissions separately from clicks, after attributable costs and reversals.
 

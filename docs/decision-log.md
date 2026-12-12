@@ -84,3 +84,8 @@ Supabase, and any other database, remains deferred until post-pilot validation, 
 - Visibility depends on the server clock.
 - `.clinerules`, README and `docs/catalogue-validation.md` should be updated to describe the gate when it is implemented.
 - Not approved by this entry: Supabase or any database, RLS, price-observation history, sync runs, durable click storage, automated price sync, scraping, or partner tracking URLs (still blocked on [ARN-71](https://linear.app/arnoldsprojects/issue/ARN-71/verify-jumia-uganda-affiliatekol-enrolment-tracking-and-pre-payout)).
+
+
+## 2026-12-12 — ARN-72 static controls implemented
+
+The static freshness gate, per-request product detail rendering, and best-effort bot/prefetch click-log filtering described in the preceding entry are implemented in the working tree. Five Node tests pass, covering the 24-hour boundary, invalid/future timestamps, paused and sample visibility, catalogue re-evaluation, and unchanged redirects for filtered requests. The implementation does not refresh offers or alter their check times. Build and lint were started but their completion could not be observed in this environment; ARN-72 remains In Progress pending those checks and manual offer re-verification under ARN-73.

@@ -19,7 +19,7 @@ These rules apply to every future session. Do not violate them without recording
 - NEVER claim products are "always cheaper." NEVER promise delivery or returns handled by Bbeeyi Layisi.
 - Verify purchase routes and product-data/image rights before publication; pause stale, inaccurate or unauthorised listings. Identify who handles payment, delivery, returns and support; avoid unsupported warranties, authenticity and savings claims.
 - Affiliate programmes and supplier agreements must be verified before being represented as live. Jumia Uganda KOL eligibility remains unverified (ARN-71); never invent tracking parameters or equate clicks with commissions. JForce assisted ordering is a separate model, excluded from the initial offer.
-- Do not display recorded prices or stock as current; direct visitors to the seller for current details. The 24-hour rule in ARN-72 is not adopted as a refresh mechanism.
+- Do not display recorded prices or stock as current; direct visitors to the seller for current details. `isPublicProduct` hides any listing whose `lastCheckedAt` is more than 24 hours old at request time (ARN-72). This is a visibility gate, not a refresh mechanism: re-verify at source and update `lastCheckedAt` to restore a listing.
 - Sample/placeholder data MUST be clearly marked `SAMPLE / UNVERIFIED PLACEHOLDER` and hidden from public views until replaced with manually verified listings.
 
 ## No-Database / Manual Verification Guardrails
