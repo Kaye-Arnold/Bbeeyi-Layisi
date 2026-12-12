@@ -68,3 +68,19 @@ No API integration, automatic publication or price sync has been introduced. API
 The founder requested integration of `omkarcloud/pexels-scraper` and confirmed that Pexels has granted permission for this specific automated access. This is the founder's attestation; the permission instrument, scope and duration were not independently reviewed. The tool may only be used within that permission and the applicable Pexels terms. The image-search exception does not authorise Jumia scraping, automated publication, automatic price sync, or bypassing provider blocks or limits. Stop if permission or access is withdrawn.
 
 An operator-run adapter searches through a separately installed, pinned upstream checkout and prints unreviewed image candidates; it never modifies the catalogue or publishes results. Every image still requires human review of exact-item mismatch, people/brands, rights and attribution. No scraper service, credentials or Python dependencies are deployed with the storefront. GitHub source code is MIT licensed but that does not grant rights to Pexels content or endpoints.
+
+## 2026-12-12 — Defer Supabase; static freshness gate and click filtering (ARN-72)
+
+**Status:** Accepted by the founder; implementation pending under [ARN-72](https://linear.app/arnoldsprojects/issue/ARN-72/build-supabase-catalogue-price-freshness-controls-and-referral-routing)
+
+Supabase, and any other database, remains deferred until post-pilot validation, consistent with Entry #001 and its revisit trigger. ARN-72 is rescoped to controls that work with the static catalogue in `src/data/products.ts`:
+
+- **24-hour freshness gate.** `isPublicProduct` will treat a listing as non-public when its `lastCheckedAt` is more than 24 hours old (or implausibly in the future), hiding it from the home catalogue, `/store`, product detail, related products and `/go/[slug]` through the shared helper. Every public view must evaluate this at request time so cached pages cannot show an expired listing. This is a visibility gate, not a refresh mechanism: nothing is re-checked or synced automatically, and a hidden listing returns only after a person re-verifies it at source and updates `lastCheckedAt`. Recorded prices are still not displayed as current. This supersedes earlier notes that the 24-hour rule was not adopted, in this limited sense only.
+- **Bot/prefetch click filtering.** `src/app/go/[slug]/route.ts` will skip logging requests that identify as prefetch/prerender or as known bots and link-preview crawlers, while still redirecting allowlisted destinations. Filtering is best-effort; logs remain indicative traffic data, not evidence of orders, attribution or commissions.
+
+### Consequences
+
+- With manual checks only, each listing leaves public view 24 hours after its last check, and the catalogue may become empty. This is accepted as safer than showing stale offers. The two listings checked at `2026-12-12T06:46:57Z` will be hidden from `2026-12-13T06:46:57Z` once the gate ships unless re-verified ([ARN-73](https://linear.app/arnoldsprojects/issue/ARN-73/revalidate-active-offers-and-image-permissions-for-the-pilot)).
+- Visibility depends on the server clock.
+- `.clinerules`, README and `docs/catalogue-validation.md` should be updated to describe the gate when it is implemented.
+- Not approved by this entry: Supabase or any database, RLS, price-observation history, sync runs, durable click storage, automated price sync, scraping, or partner tracking URLs (still blocked on [ARN-71](https://linear.app/arnoldsprojects/issue/ARN-71/verify-jumia-uganda-affiliatekol-enrolment-tracking-and-pre-payout)).

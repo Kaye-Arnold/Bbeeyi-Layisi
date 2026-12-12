@@ -4,7 +4,7 @@
 
 Bbeeyi Layisi helps UMU students and staff discover useful products from traceable sellers, see when price and availability were last checked, and continue to the seller's own page to buy. Bbeeyi Layisi itself does not sell, deliver, or handle returns — it is a trusted discovery layer with transparent referral disclosure.
 
-> **Referral disclosure:** Bbeeyi Layisi may earn a referral commission when you buy through our outbound links. Prices and availability are set by the seller and can change at the seller's source. We never claim products are "always cheaper" and never promise delivery or returns handled by Bbeeyi Layisi.
+> **Referral disclosure:** Current outbound links are ordinary, non-affiliate links; Bbeeyi Layisi does not currently earn referral commissions through them. Prices and availability are set by the seller and can change at the seller's source. We never claim products are "always cheaper" and never promise delivery or returns handled by Bbeeyi Layisi.
 
 ---
 
@@ -101,12 +101,14 @@ The project advances only when each gate passes:
 ```
 src/
   app/
-    page.tsx                  # Mobile-first catalog (filter pills + search)
+    page.tsx                  # Home page and product catalogue
+    store/page.tsx            # Searchable, filterable and sortable store
     product/[slug]/page.tsx   # Product detail (specs, seller route, trust notice)
     go/[slug]/route.ts        # Click log + 302 outbound redirect
     globals.css               # Design tokens (#F7F8F3 / #0C1014 / #BEFB02)
   components/
     BrandWordmark.tsx         # Supplied stacked wordmark artwork
+    Catalog.tsx               # Client-side home catalogue filters and search
     Header.tsx                # Wordmark + referral disclosure strip
     ProductCard.tsx           # Image, UGX price, seller badge, checked date, CTA
     TrustFooter.tsx           # Referral model, timestamps, privacy notice
