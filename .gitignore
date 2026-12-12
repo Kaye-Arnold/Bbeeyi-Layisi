@@ -4,3 +4,7 @@ out/
 .env*
 !.env.example
 *.tsbuildinfo
+
+# Python operator-tool bytecode
+__pycache__/
+*.py[cod]
