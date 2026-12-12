@@ -56,3 +56,9 @@ To avoid stale or flash-sale prices and stock, the storefront directs shoppers t
 ## 2026-12-12 — Medusa starter patterns for referral baseline
 
 The founder requested the Medusa DTC starter and then explicitly chose to retain the Jumia referral model rather than adopt a merchant backend, cart and checkout. We reviewed the MIT-licensed starter at commit `a7f4c9c8b5af171dcd87b89e4bd6d5f5a1cb357e` as a reference, not a running Medusa installation or a GitHub fork. Its dedicated store and URL-based search informed an independently implemented, shareable store page, category filters and product discovery. No upstream source files were copied. Existing static catalogue, publication checks, non-affiliate routing, and current-price warnings remain in force; the earlier no-database/no-checkout decision is unchanged.
+
+## 2026-12-12 — Stock photography instead of generated product illustrations
+
+The founder prefers real photography to AI-generated visuals. Use manually selected Pexels stock photos for the hero and the two active listings, with visible photographer/source credits and explicit notices that product images do not depict the actual offered item. Image and source links, attribution and licensing basis are recorded with each listing. These are category illustrations, not exact product or seller photos, and do not imply endorsement. Visitors must verify product appearance at the source. Images are loaded from Pexels' CDN, so image requests disclose visitors' IP addresses to Pexels and depend on its availability.
+
+No API integration, automatic publication or price sync has been introduced. API use would require a valid key, review of provider terms and human image approval; Pexels reports new API key issuance is paused. Existing manually checked offer and seller-link safeguards are unchanged.

@@ -15,5 +15,6 @@ export interface Product {
   specs: { label: string; value: string }[];
   image: string;
   imageRightsBasis: string;
+  imageCredit?: { photographer: string; photoUrl: string };
   listingNote?: string;
 }
