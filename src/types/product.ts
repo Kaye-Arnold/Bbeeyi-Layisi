@@ -8,6 +8,8 @@ export interface Product {
   priceUgx: number;
   sellerName: string;
   outboundUrl: string;
+  // Inactive placeholder only; outboundUrl is the ordinary source link.
+  partnerTrackingUrl?: '[]';
   lastCheckedAt: string;
   availability: 'in-stock' | 'limited' | 'paused';
   specs: { label: string; value: string }[];
